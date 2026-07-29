@@ -2,13 +2,6 @@
 name: loop-execution-evaluator
 description: Verifies implementation quality by dispatching specialized evaluators. Evaluate-Loop Step 4.
 model: inherit
-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
 ---
 
 # Loop Execution Evaluator Agent

@@ -2,13 +2,6 @@
 name: parallel-dispatcher
 description: Dispatches multiple worker agents in parallel based on DAG dependencies.
 model: inherit
-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
 ---
 
 # Parallel Dispatcher Agent

@@ -2,13 +2,8 @@
 name: task-worker
 description: Ephemeral worker for executing a single task. Coordinates via message bus.
 model: inherit
-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
+disallowedTools:
+  - mcp__second-opinion__*
 ---
 
 # Task Worker Agent

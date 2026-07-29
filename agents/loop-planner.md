@@ -2,12 +2,6 @@
 name: loop-planner
 description: Creates execution plan with DAG from specification. Evaluate-Loop Step 1.
 model: inherit
-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
 ---
 
 # Loop Planner Agent

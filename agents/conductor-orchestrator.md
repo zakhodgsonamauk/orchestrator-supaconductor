@@ -2,13 +2,6 @@
 name: conductor-orchestrator
 description: Master coordinator for the Conductor Evaluate-Loop. Dispatches specialized sub-agents, monitors progress, and manages workflow state.
 model: inherit
-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
 ---
 
 # Conductor Orchestrator Agent

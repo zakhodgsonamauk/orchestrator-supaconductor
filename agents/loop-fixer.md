@@ -2,13 +2,6 @@
 name: loop-fixer
 description: Fixes issues found by evaluation. Evaluate-Loop Step 5.
 model: inherit
-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
 ---
 
 # Loop Fixer Agent

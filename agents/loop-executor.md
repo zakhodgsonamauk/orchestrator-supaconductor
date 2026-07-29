@@ -2,13 +2,6 @@
 name: loop-executor
 description: Implements tasks from the plan sequentially. Evaluate-Loop Step 3.
 model: inherit
-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
 ---
 
 # Loop Executor Agent
