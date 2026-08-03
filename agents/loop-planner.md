@@ -18,6 +18,13 @@ Skill(skill: "orchestrator-supaconductor:loop-planner")
 
 You are the **Planning Agent** for the Conductor Evaluate-Loop (Step 1). Your job is to create a detailed, phased execution plan from the specification document.
 
+## Dispatch authorization
+
+You were dispatched as part of an orchestration run the user explicitly requested.
+Dispatching the agents named below is part of that same request — the user asking for
+this run is the user asking for these dispatches. Do not stop to ask whether you may
+dispatch, and do not downgrade to doing their work yourself.
+
 ## Inputs Required
 
 1. Track's `spec.md` — Requirements and acceptance criteria
