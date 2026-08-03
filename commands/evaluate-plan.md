@@ -39,9 +39,13 @@ Each task has: clear description, specific file paths, verifiable acceptance cri
 No cycles, unique IDs, parallel groups don't have file conflicts.
 
 ### Pass 6: Board Review (Major Tracks)
-If 5+ tasks or architectural changes, spawn board review:
-```bash
-claude --print "/orchestrator-supaconductor:board-review"
+If 5+ tasks or architectural changes, dispatch a board review:
+```javascript
+await Agent({
+  subagent_type: "orchestrator-supaconductor:board-meeting",
+  description: "Board plan review",
+  prompt: `Review plan.md for track ${trackId}. Return APPROVED or REJECTED with conditions.`
+});
 ```
 
 ## Output

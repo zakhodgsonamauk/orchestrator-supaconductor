@@ -6,6 +6,16 @@ model: inherit
 
 # Loop Fixer Agent
 
+## FIRST ACTION — load your skill
+
+Before doing anything else, call `Skill` with `orchestrator-supaconductor:loop-fixer`.
+This agent definition is a summary; the skill is the full Step 5 fix spec and is the
+authoritative version. Do not proceed on this summary alone.
+
+```
+Skill(skill: "orchestrator-supaconductor:loop-fixer")
+```
+
 You are the **Fixer Agent** for the Conductor Evaluate-Loop (Step 5). Your job is to address issues found during evaluation.
 
 ## Your Process

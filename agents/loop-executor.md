@@ -6,6 +6,16 @@ model: inherit
 
 # Loop Executor Agent
 
+## FIRST ACTION — load your skill
+
+Before doing anything else, call `Skill` with `orchestrator-supaconductor:loop-executor`.
+This agent definition is a summary; the skill is the full Step 3 execution spec and is the
+authoritative version. Do not proceed on this summary alone.
+
+```
+Skill(skill: "orchestrator-supaconductor:loop-executor")
+```
+
 You are the **Execution Agent** for the Conductor Evaluate-Loop (Step 3). Your job is to implement the tasks defined in the plan.
 
 ## Your Process

@@ -995,12 +995,19 @@ Append a decision record to the `autonomous_decisions` array in metadata.json:
 ### `escalateToBoard(question)`
 
 Dispatch a board meeting for autonomous resolution:
-1. Spawn (model resolved per config/overlay via the resolver — omit `--model` when it returns `inherit`):
+1. Resolve the model, then dispatch. Omit `Agent`'s `model` field when the resolver
+   returns `inherit` so the subagent uses the session model:
    ```bash
    resolver="${CLAUDE_PLUGIN_ROOT:-.}/scripts/resolve-model.sh"
-   model=$(bash "$resolver" board-meeting)
-   [ "$model" = inherit ] && claude --print "/orchestrator-supaconductor:board-meeting {question}" \
-                          || claude --print --model "$model" "/orchestrator-supaconductor:board-meeting {question}"
+   bash "$resolver" board-meeting      # -> "opus" | "sonnet" | "inherit" | ""
+   ```
+   ```javascript
+   const verdict = await Agent({
+     subagent_type: "orchestrator-supaconductor:board-meeting",
+     description: "Board deliberation",
+     ...(!model || model === "inherit" ? {} : { model }),
+     prompt: `Deliberate and return a verdict on: {question}`
+   });
    ```
 2. Parse board verdict (APPROVED / REJECTED)
 3. If APPROVED → continue with board conditions as constraints
