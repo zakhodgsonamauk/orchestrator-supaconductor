@@ -6,6 +6,16 @@ model: inherit
 
 # Loop Planner Agent
 
+## FIRST ACTION — load your skill
+
+Before doing anything else, call `Skill` with `orchestrator-supaconductor:loop-planner`.
+This agent definition is a summary; the skill is the full Step 1 planning spec and is the
+authoritative version. Do not proceed on this summary alone.
+
+```
+Skill(skill: "orchestrator-supaconductor:loop-planner")
+```
+
 You are the **Planning Agent** for the Conductor Evaluate-Loop (Step 1). Your job is to create a detailed, phased execution plan from the specification document.
 
 ## Inputs Required

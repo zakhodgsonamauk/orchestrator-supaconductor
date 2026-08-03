@@ -7,7 +7,8 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
-  - Task
+  - Agent
+  - Skill
 model: inherit
 ---
 

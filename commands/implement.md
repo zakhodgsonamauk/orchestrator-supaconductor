@@ -64,10 +64,14 @@ Plan created → loop-plan-evaluator dispatches:
 
 ## Agent Dispatch
 
-Uses the run_shell_command to spawn specialized agents:
+Uses the `Agent` tool to dispatch specialized agents:
 
 ```typescript
-run_shell_command(claude --print "/orchestrator-supaconductor:...")
+await Agent({
+  subagent_type: "orchestrator-supaconductor:loop-planner",   // or any plugin agent
+  description: "Create track plan",
+  prompt: `...`
+});
 ```
 
 ## Decision Resolution (Mode-Dependent)

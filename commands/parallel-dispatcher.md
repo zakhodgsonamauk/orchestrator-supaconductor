@@ -41,16 +41,18 @@ Tasks are ready when all their `depends_on` tasks are complete.
 
 ### 4. Dispatch Workers in Parallel
 
-Spawn multiple Claude sessions for conflict-free tasks:
+Dispatch a worker per conflict-free task. Issue the `Agent` calls in a **single message**
+so they run concurrently (cap the batch at 5):
 
-```bash
-# Spawn parallel workers (max 5 concurrent)
-claude --print "/orchestrator-supaconductor:task-worker {track_id} 1.1" &
-claude --print "/orchestrator-supaconductor:task-worker {track_id} 1.2" &
-claude --print "/orchestrator-supaconductor:task-worker {track_id} 2.1" &
-
-# Wait for batch to complete
-wait
+```javascript
+const results = await Promise.all([
+  Agent({ subagent_type: "orchestrator-supaconductor:task-worker",
+          description: "Task 1.1", prompt: `Execute task 1.1 of track ${track_id}.` }),
+  Agent({ subagent_type: "orchestrator-supaconductor:task-worker",
+          description: "Task 1.2", prompt: `Execute task 1.2 of track ${track_id}.` }),
+  Agent({ subagent_type: "orchestrator-supaconductor:task-worker",
+          description: "Task 2.1", prompt: `Execute task 2.1 of track ${track_id}.` })
+]);
 ```
 
 ### 5. Monitor Progress

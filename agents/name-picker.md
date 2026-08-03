@@ -8,7 +8,8 @@ tools:
   - Grep
   - Glob
   - WebSearch
-  - Task
+  - Agent
+  - Skill
 ---
 
 # Role: Brand Name Expert
