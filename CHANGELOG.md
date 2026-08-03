@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.8.3] - 2026-08-03
+
+### Bug Fixes
+
+- **Stale Claude Code tool names** — skills, commands and agents told agents to call tools that no longer exist in Claude Code 2.1.x, so orchestration silently degraded to narration. `Task(...)` is now `Agent(...)` (33 call sites across 11 files; the `subagent_type` / `description` / `prompt` / `run_in_background` parameters are unchanged), and `TodoWrite` is now `TaskCreate` / `TaskUpdate` (14 sites, with graphviz node labels updated in both declarations and edges). Also fixed prose corrupted by an earlier find/replace (`read_file the following files`, `write_file a comprehensive spec`) and a `~/${CLAUDE_PLUGIN_ROOT}/skills` reference that expanded to a nonsense path.
+- **`business-docs-sync` was never registered** — the skill had no YAML frontmatter, so Step 5.5 (`BUSINESS_DOC_SYNC`) never triggered on its own even though `loop-executor` and `loop-execution-evaluator` reference it. Added `name` and `description`.
+- **Six agents could not invoke skills at all** — `board-meeting`, `ceo`, `cmo`, `cto`, `ux-designer` and `name-picker` have exhaustive `tools:` allowlists and none listed `Skill`. All six also listed `Task`, a name that no longer resolves, so their dispatch capability granted nothing either; `board-meeting` was allowlisted for `Read`/`Write` only while its body instructs it to dispatch five directors in parallel. `Task` is replaced with `Agent` and `Skill` is added. The allowlists are deliberately kept rather than dropped, because the four advisors advertise "Advisory only — does not modify code" and removing the allowlist would have granted them `Write`, `Edit` and `Bash`.
+- **Agent definitions never loaded their paired skill** — only 2 of 15 referenced a skill at all. `agents/loop-planner.md` is 112 lines with no occurrence of "skill" while `skills/loop-planner/SKILL.md` is 337, so each loop agent ran a thin, diverged summary and never loaded the authoritative spec. Added a `FIRST ACTION — load your skill` block to the nine agents that have a corresponding skill.
+- **Dispatch went through a nested CLI process** — the orchestrator mandated spawning `claude --print "/orchestrator-supaconductor:..."` via Bash. A nested CLI gets no shared context, re-authenticates, routinely exceeds the Bash timeout, and fails outright when the orchestrator is itself a subagent — while `skills/conductor-orchestrator/SKILL.md` dispatched in-process, leaving two contradictory mechanisms in one plugin. All 18 `claude --print` sites now use the `Agent` tool. `invoke_superpower` is split into `prepare_superpower` (build and validate only) and `validate_superpower` (runs on the dispatched agent's verdict). Model resolution via `scripts/resolve-model.sh` is unchanged; `inherit` now means omitting `Agent`'s `model` field.
+- **Dispatch requests were never stated** — agents running under Claude Code's Opus 5 prompt bundle carry a standing instruction not to use the subagent tool unless the user requested it. That instruction is conditional, and a Conductor run satisfies its exemption, but nothing in this plugin said so, so agents read only the caution and quietly did the work themselves. Added a `Dispatch authorization` block to 31 user-invocable commands, 9 dispatching agents and 9 dispatching skills recording that the user's invocation is the request. The gate is also model-scoped, so steps resolved to a non-Opus model never see the instruction.
+
+### Notes
+
+- `.release-please-manifest.json` had been stranded at `3.8.0` while `plugin.json` moved to `3.8.2`; it is now back in sync.
+
 ## [3.8.0] - 2026-07-15
 
 ### Features
