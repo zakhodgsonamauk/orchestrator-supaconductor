@@ -25,15 +25,15 @@ You are the **Board Coordinator**. Your job is to facilitate a full deliberation
 
 ### Phase 1: Individual Assessment (Parallel)
 
-Each director evaluates the proposal independently. Dispatch all 5 in parallel using multiple Task calls in a single message:
+Each director evaluates the proposal independently. Dispatch all 5 in parallel using multiple Agent calls in a single message:
 
 ```javascript
 const assessments = await Promise.all([
-  Task({ subagent_type: "general-purpose", description: "CA assessment", prompt: "..." }),
-  Task({ subagent_type: "general-purpose", description: "CPO assessment", prompt: "..." }),
-  Task({ subagent_type: "general-purpose", description: "CSO assessment", prompt: "..." }),
-  Task({ subagent_type: "general-purpose", description: "COO assessment", prompt: "..." }),
-  Task({ subagent_type: "general-purpose", description: "CXO assessment", prompt: "..." })
+  Agent({ subagent_type: "general-purpose", description: "CA assessment", prompt: "..." }),
+  Agent({ subagent_type: "general-purpose", description: "CPO assessment", prompt: "..." }),
+  Agent({ subagent_type: "general-purpose", description: "CSO assessment", prompt: "..." }),
+  Agent({ subagent_type: "general-purpose", description: "COO assessment", prompt: "..." }),
+  Agent({ subagent_type: "general-purpose", description: "CXO assessment", prompt: "..." })
 ]);
 ```
 

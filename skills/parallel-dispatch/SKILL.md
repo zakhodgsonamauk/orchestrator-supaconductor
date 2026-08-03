@@ -84,7 +84,7 @@ def dispatch_parallel_group(
         batch_size = 5 - active_workers
         workers = workers[:batch_size]
 
-    # 3. Dispatch workers via parallel Task calls
+    # 3. Dispatch workers via parallel Agent calls
     handles = dispatch_workers(workers)
 
     # 4. Log dispatch

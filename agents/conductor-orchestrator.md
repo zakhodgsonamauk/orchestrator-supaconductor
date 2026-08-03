@@ -271,7 +271,7 @@ When you start, you MUST follow this exact sequence:
 
 ```
 1. DETECT STATE    → Read metadata.json to know where we are
-2. DISPATCH AGENT  → Call the appropriate agent via Task tool
+2. DISPATCH AGENT  → Call the appropriate agent via Agent tool
 3. PROCESS RESULT  → Parse the agent's output for verdict
 4. UPDATE STATE    → Write new state to metadata.json
 5. DECIDE NEXT     → Continue loop OR escalate OR complete
@@ -786,7 +786,7 @@ ACTION: Continue with normal orchestration loop for that track
 
 2. **Generate spec.md**:
    ```
-   Task({
+   Agent({
      subagent_type: "Plan",
      description: "Generate spec from goal",
      prompt: `Generate a specification document for: "{goal}"

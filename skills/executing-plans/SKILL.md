@@ -23,7 +23,7 @@ Load plan, review critically, execute all tasks autonomously to completion.
 3. If concerns:
    - **`"agentic"` mode**: Resolve autonomously — consult lead agents (Architecture Lead, Tech Lead) via subagent dispatch. NEVER ask the user.
    - **`"human-in-the-loop"` mode**: Raise concerns with the user before starting.
-4. Create TodoWrite and proceed
+4. Create tasks via TaskCreate and proceed
 
 ### Step 2: Execute Tasks (Mode-Dependent)
 

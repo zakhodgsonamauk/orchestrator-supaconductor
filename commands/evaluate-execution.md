@@ -25,7 +25,7 @@ You ARE the loop-execution-evaluator agent. Run quality checks based on track ty
 
 ### Determine Track Type
 
-read_file `spec.md` for keywords:
+Read `spec.md` for keywords:
 - UI keywords → Apply UI/UX checks
 - Feature keywords → Apply code quality checks
 - Integration keywords → Apply integration checks

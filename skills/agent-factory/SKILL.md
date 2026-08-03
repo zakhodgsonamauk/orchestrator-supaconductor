@@ -173,17 +173,17 @@ def create_workers_for_parallel_group(
 
 ## Worker Dispatch
 
-Dispatch workers via parallel Task calls:
+Dispatch workers via parallel Agent calls:
 
 ```python
 def dispatch_workers(workers: list) -> list:
     """
-    Dispatch multiple workers in parallel using Task tool.
+    Dispatch multiple workers in parallel using Agent tool.
 
-    Returns list of Task call results.
+    Returns list of Agent call results.
     """
 
-    # Create Task calls for all workers
+    # Create Agent calls for all workers
     task_calls = []
     for worker in workers:
         task_calls.append({
@@ -196,7 +196,7 @@ def dispatch_workers(workers: list) -> list:
     # Dispatch all at once (Claude Code handles parallel calls)
     results = []
     for call in task_calls:
-        result = Task(**call)
+        result = Agent(**call)
         results.append(result)
 
     return results
@@ -321,7 +321,7 @@ async def execute_parallel_phase(phase: Phase, dag: dict):
 |     Agent Factory -> Template -> Substitution -> Skill Dir     |
 |                                                                |
 |  2. DISPATCH                                                   |
-|     Orchestrator -> Task(prompt, run_in_background) -> Worker  |
+|     Orchestrator -> Agent(prompt, run_in_background) -> Worker |
 |                                                                |
 |  3. EXECUTE                                                    |
 |     Worker -> Check Deps -> Lock Files -> Implement -> Commit  |

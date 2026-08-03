@@ -92,7 +92,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 ## Parallel Decomposition (Optional)
 
 For tasks with 3+ independent sub-components touching different files,
-you MAY use the Task tool to spawn parallel sub-workers. Only decompose when:
+you MAY use the Agent tool to spawn parallel sub-workers. Only decompose when:
 - Sub-components are truly independent (no shared file edits)
 - Each sub-component is substantial enough to justify spawning overhead
 - The parent task's acceptance criteria can be verified after sub-workers complete

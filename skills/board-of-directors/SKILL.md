@@ -32,7 +32,7 @@ Simulates a 5-member expert board that deliberates, debates, and reaches consens
 Each director reviews the proposal independently:
 
 ```
-DISPATCH via Task tool (all 5 in parallel):
+DISPATCH via Agent tool (all 5 in parallel):
   - CA: Evaluate technical aspects
   - CPO: Evaluate product aspects
   - CSO: Evaluate security aspects
@@ -129,7 +129,7 @@ async function invokeBoardReview(proposal: string, context: object) {
 
   // 2. Phase 1: Parallel assessment
   const assessments = await Promise.all([
-    Task({
+    Agent({
       description: "CA board assessment",
       prompt: `You are the Chief Architect on the Board of Directors.
 
@@ -140,10 +140,10 @@ async function invokeBoardReview(proposal: string, context: object) {
 
         Output your assessment as JSON.`
     }),
-    Task({ description: "CPO board assessment", ... }),
-    Task({ description: "CSO board assessment", ... }),
-    Task({ description: "COO board assessment", ... }),
-    Task({ description: "CXO board assessment", ... })
+    Agent({ description: "CPO board assessment", ... }),
+    Agent({ description: "CSO board assessment", ... }),
+    Agent({ description: "COO board assessment", ... }),
+    Agent({ description: "CXO board assessment", ... })
   ]);
 
   // 3. Phase 2: Discussion rounds

@@ -25,7 +25,7 @@ Display the current progress across all tracks and the active evaluate-loop stat
 
 ## Your Task
 
-read_file the following files to generate the status report:
+Read the following files to generate the status report:
 
 1. **`conductor/tracks.md`** — List of all tracks and their statuses
 2. **Active track's `metadata.json`** — Current loop step and state
@@ -45,7 +45,7 @@ read_file the following files to generate the status report:
 
 ### Pending Tasks
 - [ ] Task 2.3: Add error handling
-- [ ] Task 2.4: write_file unit tests
+- [ ] Task 2.4: Write unit tests
 - [ ] Task 3.1: Update documentation
 - [ ] Task 3.2: Final integration check
 

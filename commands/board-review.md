@@ -41,7 +41,7 @@ Run a quick assessment from the 5-member Board of Directors. Each director provi
 ```typescript
 // Dispatch all 5 directors in parallel
 const assessments = await Promise.all([
-  Task({
+  Agent({
     subagent_type: "general-purpose",
     description: "CA board assessment",
     prompt: `You are the Chief Architect.

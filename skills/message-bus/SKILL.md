@@ -605,7 +605,7 @@ async def invoke_board_meeting(
         "CXO": f"Evaluate user experience: {proposal}"
     }
 
-    # Dispatch via parallel Task calls (see agent-factory)
+    # Dispatch via parallel Agent calls (see agent-factory)
     assessments = await dispatch_board_directors(director_prompts, bus_path)
 
     # Wait for all assessments

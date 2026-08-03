@@ -246,7 +246,7 @@ The orchestrator triggers retrospective after completion:
 ```typescript
 // In conductor-orchestrator, after track reaches COMPLETE
 async function runRetrospective(trackId: string) {
-  const result = await Task({
+  const result = await Agent({
     subagent_type: "general-purpose",
     description: "Run track retrospective",
     prompt: `You are the retrospective-agent.

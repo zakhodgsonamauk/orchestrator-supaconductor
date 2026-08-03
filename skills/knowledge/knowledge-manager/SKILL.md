@@ -147,7 +147,7 @@ The orchestrator injects this brief into the planner's dispatch:
 // In conductor-orchestrator
 async function dispatchPlanner(trackId: string) {
   // 1. Run Knowledge Manager first
-  const knowledgeBrief = await Task({
+  const knowledgeBrief = await Agent({
     subagent_type: "general-purpose",
     description: "Load knowledge for track",
     prompt: `You are the knowledge-manager agent.
@@ -160,7 +160,7 @@ async function dispatchPlanner(trackId: string) {
   });
 
   // 2. Dispatch planner WITH knowledge brief
-  await Task({
+  await Agent({
     subagent_type: "general-purpose",
     description: "Create track plan",
     prompt: `You are the loop-planner agent.
