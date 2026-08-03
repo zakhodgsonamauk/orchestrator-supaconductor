@@ -5,6 +5,13 @@ description: Use when you have a written implementation plan to execute in a sep
 
 # Executing Plans
 
+## Dispatch authorization
+
+You were reached as part of an orchestration run the user explicitly requested.
+Dispatching the agents named below is part of that same request — the user asking for
+this run is the user asking for these dispatches. Do not stop to ask whether you may
+dispatch, and do not downgrade to doing their work yourself.
+
 ## Overview
 
 Load plan, review critically, execute all tasks autonomously to completion.

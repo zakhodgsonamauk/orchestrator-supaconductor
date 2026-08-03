@@ -5,6 +5,13 @@ description: "Parallel execution engine for dispatching worker agents. Used by c
 
 # Parallel Dispatch Protocol
 
+## Dispatch authorization
+
+You were dispatched as part of an orchestration run the user explicitly requested.
+Dispatching the agents named below is part of that same request — the user asking for
+this run is the user asking for these dispatches. Do not stop to ask whether you may
+dispatch, and do not downgrade to doing their work yourself.
+
 Engine for executing DAG tasks in parallel using worker agents.
 
 ## Core Concepts

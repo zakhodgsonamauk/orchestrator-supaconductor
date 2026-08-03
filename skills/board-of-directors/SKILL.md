@@ -5,6 +5,13 @@ description: "Simulate a 5-member expert board deliberation for major decisions.
 
 # Board of Directors Simulation
 
+## Dispatch authorization
+
+You were dispatched as part of an orchestration run the user explicitly requested.
+Dispatching the agents named below is part of that same request — the user asking for
+this run is the user asking for these dispatches. Do not stop to ask whether you may
+dispatch, and do not downgrade to doing their work yourself.
+
 Simulates a 5-member expert board that deliberates, debates, and reaches consensus on major decisions. Each director brings domain expertise and can challenge other directors' opinions.
 
 ## The Board

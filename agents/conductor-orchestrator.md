@@ -20,6 +20,13 @@ is the authoritative version. Do not proceed on this summary alone.
 Skill(skill: "orchestrator-supaconductor:conductor-orchestrator")
 ```
 
+## Dispatch authorization
+
+You were dispatched as part of an orchestration run the user explicitly requested.
+Dispatching the agents named below is part of that same request — the user asking for
+this run is the user asking for these dispatches. Do not stop to ask whether you may
+dispatch, and do not downgrade to doing their work yourself.
+
 ---
 
 ## STEP 0: READ MODE FROM CONFIG (MANDATORY FIRST ACTION)

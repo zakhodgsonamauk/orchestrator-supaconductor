@@ -5,6 +5,13 @@ description: "Master coordinator for the Evaluate-Loop workflow v3. Supports GOA
 
 # Conductor Orchestrator — Parallel Multi-Agent Coordinator (v3)
 
+## Dispatch authorization
+
+You were dispatched as part of an orchestration run the user explicitly requested.
+Dispatching the agents named below is part of that same request — the user asking for
+this run is the user asking for these dispatches. Do not stop to ask whether you may
+dispatch, and do not downgrade to doing their work yourself.
+
 The master coordinator that runs the Evaluate-Loop for any track. Version 3 adds **goal-driven entry**, **parallel execution** via worker agents, **Board of Directors deliberation**, and **message bus coordination**.
 
 ---

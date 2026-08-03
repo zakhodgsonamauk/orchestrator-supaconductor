@@ -5,6 +5,13 @@ description: "Creates specialized worker agents dynamically from templates. Use 
 
 # Agent Factory -- Dynamic Worker Creation
 
+## Dispatch authorization
+
+You were dispatched as part of an orchestration run the user explicitly requested.
+Dispatching the agents named below is part of that same request — the user asking for
+this run is the user asking for these dispatches. Do not stop to ask whether you may
+dispatch, and do not downgrade to doing their work yourself.
+
 Creates ephemeral worker agents from templates, specializing them based on task type.
 
 ## Worker Creation Flow
@@ -250,7 +257,6 @@ def format_list(items: list) -> str:
         return "None"
     return "\n".join(f"- {item}" for item in items)
 
-
 def find_unblocked_tasks(task_id: str, dag: dict) -> list:
     """Find tasks that will be unblocked when task_id completes."""
     unblocked = []
@@ -261,7 +267,6 @@ def find_unblocked_tasks(task_id: str, dag: dict) -> list:
             if not remaining_deps:
                 unblocked.append(node['id'])
     return unblocked
-
 
 def extract_section(content: str, section_header: str) -> str:
     """Extract a section from markdown content."""
