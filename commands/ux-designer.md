@@ -15,7 +15,7 @@ Invoke the UX Designer advisor agent for user experience and design guidance.
 
 ## Instructions
 
-Use the Task tool to spawn the `ux-designer` agent:
+Use the Agent tool to spawn the `ux-designer` agent:
 
 ```
 Task:
@@ -42,7 +42,7 @@ Task:
 
 ## What to Pass to the Agent
 
-**Prompt for the Task tool:**
+**Prompt for the Agent tool:**
 
 If `$ARGUMENTS` is provided:
 > The user is asking for UX design advisory help with: $ARGUMENTS

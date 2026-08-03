@@ -64,10 +64,10 @@ Plan created → loop-plan-evaluator dispatches:
 
 ## Agent Dispatch
 
-Uses the Task tool to spawn specialized agents:
+Uses the Agent tool to spawn specialized agents:
 
 ```typescript
-Task({
+Agent({
   subagent_type: "conductor-orchestrator",
   description: "Run evaluate-loop",
   prompt: "Continue the evaluate-loop for track [track-id]. Check metadata.json for current step and dispatch the correct agent."

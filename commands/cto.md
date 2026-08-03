@@ -15,7 +15,7 @@ Invoke the CTO advisor agent for technical architecture and engineering guidance
 
 ## Instructions
 
-Use the Task tool to spawn the `cto` agent:
+Use the Agent tool to spawn the `cto` agent:
 
 ```
 Task:
@@ -42,7 +42,7 @@ Task:
 
 ## What to Pass to the Agent
 
-**Prompt for the Task tool:**
+**Prompt for the Agent tool:**
 
 If `$ARGUMENTS` is provided:
 > The user is asking for CTO advisory help with: $ARGUMENTS

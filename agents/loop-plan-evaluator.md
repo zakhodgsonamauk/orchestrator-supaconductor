@@ -57,7 +57,7 @@ Each task must have:
 For tracks with 5+ tasks or architectural changes, invoke the board:
 
 ```javascript
-const boardResult = await Task({
+const boardResult = await Agent({
   subagent_type: "board-meeting",
   description: "Board review of plan",
   prompt: `Review the plan at conductor/tracks/${trackId}/plan.md`

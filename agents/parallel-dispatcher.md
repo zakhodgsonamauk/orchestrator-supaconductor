@@ -47,7 +47,7 @@ function getReadyGroups(dag, completed) {
 
 ### 4. Dispatch Workers in Parallel
 
-**CRITICAL**: Use a single message with multiple Task calls for parallel execution:
+**CRITICAL**: Use a single message with multiple Agent calls for parallel execution:
 
 ```javascript
 // Dispatch all workers in the parallel group simultaneously
@@ -55,7 +55,7 @@ const workers = await Promise.all(
   parallelGroup.tasks.map(taskId => {
     const task = dag.nodes.find(n => n.id === taskId);
 
-    return Task({
+    return Agent({
       subagent_type: "task-worker",
       description: `Execute Task ${taskId}: ${task.name}`,
       prompt: `Task: ${task.name}

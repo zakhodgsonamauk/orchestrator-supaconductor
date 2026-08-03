@@ -15,7 +15,7 @@ Invoke the CEO advisor agent for strategic business guidance.
 
 ## Instructions
 
-Use the Task tool to spawn the `ceo` agent:
+Use the Agent tool to spawn the `ceo` agent:
 
 ```
 Task:
@@ -41,7 +41,7 @@ Task:
 
 ## What to Pass to the Agent
 
-**Prompt for the Task tool:**
+**Prompt for the Agent tool:**
 
 If `$ARGUMENTS` is provided:
 > The user is asking for CEO advisory help with: $ARGUMENTS

@@ -82,7 +82,7 @@ async function processGoal(userGoal: string) {
 ```typescript
 async function analyzeGoal(goal: string) {
   // Use context-explorer to understand codebase
-  const codebaseContext = await Task({
+  const codebaseContext = await Agent({
     subagent_type: "Explore",
     description: "Understand codebase for goal",
     prompt: `Analyze codebase to understand context for: "${goal}"
@@ -155,7 +155,7 @@ async function findMatchingTrack(keywords: string[]): Track | null {
 
 ```typescript
 async function generateSpecFromGoal(goal: string, analysis: GoalAnalysis): string {
-  const spec = await Task({
+  const spec = await Agent({
     subagent_type: "Plan",
     description: "Generate spec from goal",
     prompt: `Generate a specification document for this goal:
@@ -204,7 +204,7 @@ if (analysis.ambiguous) {
   }
   // AGENTIC MODE: Resolve autonomously — NEVER ask the user
   // Spawn a Plan subagent to pick the best interpretation
-  const resolution = await Task({
+  const resolution = await Agent({
     subagent_type: "Plan",
     description: "Resolve ambiguous goal",
     prompt: `The user's goal "${userGoal}" has multiple interpretations:
@@ -349,8 +349,8 @@ async function handleDecision(question: Question) {
   if (authority === 'LEAD_CONSULT') {
     const lead = getLeadForCategory(question.category);
 
-    // Dispatch lead agent via Task tool
-    const response = await Task({
+    // Dispatch lead agent via Agent tool
+    const response = await Agent({
       subagent_type: "general-purpose",
       description: `Consult ${lead} lead`,
       prompt: `You are the ${lead}-lead agent.
@@ -418,7 +418,7 @@ Each agent dispatch includes instructions to update metadata.json:
 
 ```typescript
 // Example: Dispatching executor with resumption
-Task({
+Agent({
   subagent_type: "general-purpose",
   description: "Execute track tasks",
   prompt: `You are the loop-executor agent for track ${trackId}.
@@ -510,24 +510,24 @@ async function stepParallelExecute(trackId: string, metadata: dict) {
 
 ### Worker Dispatch via Task Tool
 
-Workers are dispatched using parallel Task calls:
+Workers are dispatched using parallel Agent calls:
 
 ```typescript
 // Dispatch 3 workers in parallel (single message, multiple tool calls)
 await Promise.all([
-  Task({
+  Agent({
     subagent_type: "general-purpose",
     description: "Execute Task 1.1: Create store",
     prompt: workerPrompts["1.1"],
     run_in_background: true
   }),
-  Task({
+  Agent({
     subagent_type: "general-purpose",
     description: "Execute Task 1.2: Build resolver",
     prompt: workerPrompts["1.2"],
     run_in_background: true
   }),
-  Task({
+  Agent({
     subagent_type: "general-purpose",
     description: "Execute Task 1.3: Add validation",
     prompt: workerPrompts["1.3"],
@@ -661,7 +661,7 @@ For all non-high-stakes tracks, replace the 10+ Opus call board with one structu
 
 ```typescript
 async function collapsedBoardEval(planContent: string, specSummary: string): Promise<dict> {
-  const result = await Task({
+  const result = await Agent({
     subagent_type: "general-purpose",
     model: "opus",
     description: "Multi-lens plan evaluation",
@@ -776,7 +776,7 @@ async function evaluateExecutionWithBoard(trackId: string, metadata: dict) {
 │                                                                              │
 │  For each parallel_group in DAG:                                            │
 │    1. agent-factory creates specialized workers                             │
-│    2. Dispatch via parallel Task(run_in_background=true)                   │
+│    2. Dispatch via parallel Agent(run_in_background=true)                   │
 │    3. Workers coordinate via message bus:                                    │
 │       - FILE_LOCK / FILE_UNLOCK for shared files                           │
 │       - PROGRESS updates every 5 min                                        │
@@ -925,7 +925,7 @@ async function resumeOrchestration(trackId: string) {
 │                        ORCHESTRATOR                             │
 │                                                                 │
 │  1. Read metadata.json → detect current_step + step_status      │
-│  2. Dispatch appropriate agent via Task tool                    │
+│  2. Dispatch appropriate agent via Agent tool                    │
 │  3. Agent updates metadata.json checkpoints                     │
 │  4. Agent returns → orchestrator reads new state                │
 │  5. Continue to next step or handle failure                     │
@@ -1143,7 +1143,7 @@ The orchestrator integrates the Knowledge Layer for continuous learning:
 ```typescript
 async function dispatchPlannerWithKnowledge(trackId: string) {
   // 1. Run Knowledge Manager with bounded retrieval
-  const knowledgeBrief = await Task({
+  const knowledgeBrief = await Agent({
     subagent_type: "general-purpose",
     description: "Load knowledge for track",
     prompt: `You are the knowledge-manager agent.
@@ -1162,7 +1162,7 @@ async function dispatchPlannerWithKnowledge(trackId: string) {
   });
 
   // 2. Dispatch planner WITH bounded knowledge brief
-  await Task({
+  await Agent({
     subagent_type: "general-purpose",
     description: "Create track plan",
     prompt: `You are the loop-planner agent for track ${trackId}.
@@ -1185,7 +1185,7 @@ async function dispatchPlannerWithKnowledge(trackId: string) {
 
 ```typescript
 async function runPostCompletionRetrospective(trackId: string) {
-  await Task({
+  await Agent({
     subagent_type: "general-purpose",
     description: "Run track retrospective",
     prompt: `You are the retrospective-agent.

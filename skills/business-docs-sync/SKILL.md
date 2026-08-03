@@ -1,3 +1,8 @@
+---
+name: business-docs-sync
+description: "Use when a track or evaluation changes pricing, model strategy, personas, or other business decisions, and the strategy documents that record them must stay in sync. Also use at Evaluate-Loop Step 5.5 (BUSINESS_DOC_SYNC) and when creating tracks that depend on business context."
+---
+
 # Business Document Sync Strategy
 
 Ensures all business strategy, pricing, and product documents stay synchronized when product decisions change during any track execution or evaluation.

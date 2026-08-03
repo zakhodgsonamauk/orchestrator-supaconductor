@@ -15,7 +15,7 @@ Invoke the CMO advisor agent for marketing strategy and brand positioning guidan
 
 ## Instructions
 
-Use the Task tool to spawn the `cmo` agent:
+Use the Agent tool to spawn the `cmo` agent:
 
 ```
 Task:
@@ -42,7 +42,7 @@ Task:
 
 ## What to Pass to the Agent
 
-**Prompt for the Task tool:**
+**Prompt for the Agent tool:**
 
 If `$ARGUMENTS` is provided:
 > The user is asking for CMO advisory help with: $ARGUMENTS

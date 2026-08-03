@@ -47,7 +47,7 @@ conductor/tracks/{track-name}_{YYYYMMDD}/
 
 ### Step 4: Generate spec.md
 
-write_file a comprehensive spec including:
+Write a comprehensive spec including:
 - **Goal**: What success looks like
 - **Requirements**: Specific features and behaviors
 - **Acceptance Criteria**: Verifiable conditions for completion
