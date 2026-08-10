@@ -26,7 +26,31 @@ if command -v curl &>/dev/null; then
         | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' \
         | sed 's/^v//' | head -1) || true
 
-    if [ -n "$latest_tag" ] && [ "$latest_tag" != "$LOCAL_VERSION" ]; then
+    # Warn only when the published release is genuinely newer than the local build.
+    # A plain inequality also fires when local is AHEAD of the last published release
+    # — an unreleased checkout, or a tag pushed without a GitHub Release object — which
+    # produces a banner reading "v3.8.3 is available (you have v3.8.4)".
+    version_gt() {
+        # Succeeds when $1 is a higher version than $2, comparing dot-separated
+        # components numerically. Any non-numeric suffix (3.9.0-rc1) is ignored.
+        [ "$1" = "$2" ] && return 1
+        local IFS=.
+        local -a remote=($1) local_=($2)
+        local i count x y
+        count=${#remote[@]}
+        [ ${#local_[@]} -gt "$count" ] && count=${#local_[@]}
+        for ((i = 0; i < count; i++)); do
+            x=${remote[i]:-0}; y=${local_[i]:-0}
+            x=${x%%[^0-9]*}; y=${y%%[^0-9]*}
+            x=${x:-0}; y=${y:-0}
+            [ "$x" -gt "$y" ] && return 0
+            [ "$x" -lt "$y" ] && return 1
+        done
+        return 1
+    }
+
+    if [ -n "$latest_tag" ] && [ "$LOCAL_VERSION" != "unknown" ] \
+        && version_gt "$latest_tag" "$LOCAL_VERSION"; then
         update_message="\\n\\n**UPDATE AVAILABLE:** SupaConductor v${latest_tag} is available (you have v${LOCAL_VERSION}). Tell the user: A new version of SupaConductor is available (v${latest_tag}). Update with: claude plugin update orchestrator-supaconductor"
     fi
 fi
