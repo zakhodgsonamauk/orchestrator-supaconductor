@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.8.5] - 2026-08-10
+
+### Bug Fixes
+
+- **Update check reported downgrades as updates** — `hooks/session-start.sh` compared the latest published GitHub Release against the local `plugin.json` version with `!=`, so any mismatch produced an "UPDATE AVAILABLE" banner, including a local build that was *ahead* of the last published release. Running 3.8.4 against a 3.8.3 release announced "SupaConductor v3.8.3 is available (you have v3.8.4)" and instructed the agent to tell the user to update. The check now compares dot-separated components numerically and warns only when the remote release is genuinely newer, ignoring any pre-release suffix, and stays silent when the local version cannot be determined.
+
 ## [3.8.4] - 2026-08-10
 
 ### Bug Fixes
