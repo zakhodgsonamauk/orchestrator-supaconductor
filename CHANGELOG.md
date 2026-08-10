@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.8.4] - 2026-08-10
+
+### Bug Fixes
+
+- **Commands shadowed same-named skills, making 13 skills unreachable** — thirteen files in `commands/` shared a name with a skill, and the command won the name lookup, so `Skill` with any of those names loaded the command file instead. For six of them the entire body was `Invoke the orchestrator-supaconductor:<name> skill`, a self-reference that returned no usable instructions: `Skill(orchestrator-supaconductor:brainstorming)` reported success and delivered nothing. This also silently defeated the `FIRST ACTION — load your skill` blocks added in 3.8.3, because five of the nine agents told to call `Skill` with their own name (`loop-planner`, `loop-executor`, `loop-fixer`, `loop-plan-evaluator`, `loop-execution-evaluator`) resolved to a ~2KB command summary rather than the 6-10KB authoritative skill — the exact thin-and-diverged failure that fix was meant to end. The six shim commands are deleted (the non-colliding `brainstorm`, `execute-plan` and `write-plan` aliases remain). The other six had their unique content merged into the paired skill before deletion: each skill gains an "Invocation and Dispatch Authorization" section, the machine-readable `VERDICT:` output block and the `.message-bus/events/*.event` completion line, with `go` also gaining its no-arguments resume rule, full agentic / human-in-the-loop decision lists, end-to-end walkthrough and Related links, and `loop-execution-evaluator` gaining the `fix_cycle_count >= 5` completed-with-warnings rule. `commands/cto-advisor.md` is renamed to `commands/cto-plan-review.md` rather than merged, because it is a plan-review workflow invoking the `cto-plan-reviewer` skill while the same-named skill is a general CTO frameworks toolkit — two different documents. All twelve deleted commands were `model: inherit`, so no model override is lost.
+
+### Notes
+
+- The dispatch-authorization wording introduced in 3.8.3 said "the user invoked this command". In the merged skills it now covers both entry points, since a skill is reached through agent dispatch as well as direct invocation.
+
 ## [3.8.3] - 2026-08-03
 
 ### Bug Fixes
