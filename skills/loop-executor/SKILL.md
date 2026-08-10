@@ -7,6 +7,20 @@ description: "Evaluate-Loop Step 3: EXECUTE. Use this agent to implement tasks f
 
 Implements the tasks defined in a verified `plan.md`. This agent writes code, creates files, and updates plan.md after every completed task.
 
+## Invocation and Dispatch Authorization
+
+Reached two ways: the Conductor dispatches the `orchestrator-supaconductor:loop-executor` agent, or the user
+runs `/orchestrator-supaconductor:loop-executor <track-id>` directly. The track ID is the only argument and is
+required — when the Conductor dispatches this step, it supplies the track ID in the dispatch prompt.
+
+Either route means multi-agent orchestration was explicitly requested: this workflow is defined as
+multi-agent and cannot run any other way. The standing "only use subagents when the user asked" caution is
+therefore already satisfied here. Treat subagent dispatch as authorized for the whole run, including the
+agents those agents dispatch in turn.
+
+Dispatch every agent this document specifies, via the `Agent` tool. Do not silently downgrade to doing the
+work yourself, and do not stop to ask whether you may dispatch.
+
 ## Pre-Execution Checklist
 
 Before writing any code:
@@ -208,6 +222,22 @@ If executor is restarted mid-execution:
 2. Find that task in `plan.md`
 3. Continue from the NEXT `[ ]` task after the last completed one
 4. Do NOT re-execute `[x]` tasks
+
+## Terminal Output and Message Bus
+
+Finish by emitting the machine-readable verdict the Conductor polls for:
+
+```
+TASKS COMPLETED: X/Y
+COMMITS: abc1234, def5678, ...
+VERDICT: PASS
+```
+
+Then write the completion event so the orchestrator can observe the result without re-reading the track:
+
+```bash
+echo "PASS" > .message-bus/events/EXECUTE_COMPLETE_{track_id}.event
+```
 
 ## Handoff
 

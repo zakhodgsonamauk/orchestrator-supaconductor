@@ -7,6 +7,20 @@ description: "Evaluate-Loop Step 5: FIX. Use this agent when an evaluation (plan
 
 Handles the loop-back when an evaluation fails. Takes the evaluator's failure report, converts it into fix tasks, executes them, and hands back to the evaluator for re-check.
 
+## Invocation and Dispatch Authorization
+
+Reached two ways: the Conductor dispatches the `orchestrator-supaconductor:loop-fixer` agent, or the user
+runs `/orchestrator-supaconductor:loop-fixer <track-id>` directly. The track ID is the only argument and is
+required — when the Conductor dispatches this step, it supplies the track ID in the dispatch prompt.
+
+Either route means multi-agent orchestration was explicitly requested: this workflow is defined as
+multi-agent and cannot run any other way. The standing "only use subagents when the user asked" caution is
+therefore already satisfied here. Treat subagent dispatch as authorized for the whole run, including the
+agents those agents dispatch in turn.
+
+Dispatch every agent this document specifies, via the `Agent` tool. Do not silently downgrade to doing the
+work yourself, and do not stop to ask whether you may dispatch.
+
 ## Inputs Required
 
 1. Evaluation Report — from either `loop-plan-evaluator` or `loop-execution-evaluator`
@@ -185,6 +199,22 @@ The fixer MUST update the track's `metadata.json` at key points:
 4. Update `fixes_applied` and `fixes_remaining` after each fix
 5. On completion: Set `current_step` back to the evaluator step
 6. Write back to `metadata.json`
+
+## Terminal Output and Message Bus
+
+Finish by emitting the machine-readable verdict the Conductor polls for:
+
+```
+FIXES APPLIED: X
+COMMITS: def5678, ghi9012, ...
+VERDICT: PASS
+```
+
+Then write the completion event so the orchestrator can observe the result without re-reading the track:
+
+```bash
+echo "PASS" > .message-bus/events/FIX_COMPLETE_{track_id}.event
+```
 
 ## Handoff
 

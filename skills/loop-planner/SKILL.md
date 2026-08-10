@@ -7,6 +7,20 @@ description: "Evaluate-Loop Step 1: PLAN. Use this agent when starting a new tra
 
 Creates detailed, scoped execution plans for tracks. This is Step 1 of the Evaluate-Loop.
 
+## Invocation and Dispatch Authorization
+
+Reached two ways: the Conductor dispatches the `orchestrator-supaconductor:loop-planner` agent, or the user
+runs `/orchestrator-supaconductor:loop-planner <track-id>` directly. The track ID is the only argument and is
+required — when the Conductor dispatches this step, it supplies the track ID in the dispatch prompt.
+
+Either route means multi-agent orchestration was explicitly requested: this workflow is defined as
+multi-agent and cannot run any other way. The standing "only use subagents when the user asked" caution is
+therefore already satisfied here. Treat subagent dispatch as authorized for the whole run, including the
+agents those agents dispatch in turn.
+
+Dispatch every agent this document specifies, via the `Agent` tool. Do not silently downgrade to doing the
+work yourself, and do not stop to ask whether you may dispatch.
+
 ## Inputs Required
 
 1. Track `spec.md` — what needs to be built
@@ -330,6 +344,22 @@ The planner MUST update the track's `metadata.json` at key points:
 4. Write back to `metadata.json`
 
 If `metadata.json` doesn't exist or is v1 format, create v2 structure with default values.
+
+## Terminal Output and Message Bus
+
+Finish by emitting the machine-readable verdict the Conductor polls for:
+
+```
+PLAN CREATED: conductor/tracks/{track_id}/plan.md
+TASKS: {count} tasks in {phase_count} phases
+VERDICT: PASS
+```
+
+Then write the completion event so the orchestrator can observe the result without re-reading the track:
+
+```bash
+echo "PASS" > .message-bus/events/PLAN_COMPLETE_{track_id}.event
+```
 
 ## Handoff
 

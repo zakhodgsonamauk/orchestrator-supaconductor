@@ -3,30 +3,40 @@ name: go
 description: The single entry point to the Conductor system - state your goal and everything is handled automatically
 ---
 
-# /go -- Goal-Driven Entry Point
+# /orchestrator-supaconductor:go -- Goal-Driven Entry Point
 
 **The single entry point to the entire Conductor system.**
 
 Just state your goal. The system handles everything else.
 
+## Dispatch Authorization
+
+Reaching this skill means multi-agent orchestration was explicitly requested: this workflow is defined as
+multi-agent and cannot run any other way. The standing "only use subagents when the user asked" caution is
+therefore already satisfied here. Treat subagent dispatch as authorized for the whole run, including the
+agents those agents dispatch in turn.
+
+Dispatch every agent this document specifies, via the `Agent` tool. Do not silently downgrade to doing the
+work yourself, and do not stop to ask whether you may dispatch.
+
 ## Usage
 
 ```
-/go <your goal>
+/orchestrator-supaconductor:go <your goal>
 ```
 
 ## Examples
 
 ```
-/go Add Stripe payment integration
-/go Fix the login bug where users get logged out
-/go Build a dashboard with analytics
-/go Refactor the asset generation to use caching
+/orchestrator-supaconductor:go Add Stripe payment integration
+/orchestrator-supaconductor:go Fix the login bug where users get logged out
+/orchestrator-supaconductor:go Build a dashboard with analytics
+/orchestrator-supaconductor:go Refactor the asset generation to use caching
 ```
 
 ## What Happens
 
-When you invoke `/go`, follow this process:
+When invoked, follow this process:
 
 ### 1. Goal Analysis
 
@@ -34,6 +44,10 @@ Parse the user's goal from `$ARGUMENTS`:
 - Identify the type (feature, bugfix, refactor, etc.)
 - Estimate complexity
 - Extract key requirements
+
+If no arguments are provided, check for an active track in `conductor/tracks.md` and resume it. If no active
+track exists, analyse the codebase and recent git history to infer the next logical task, then proceed
+autonomously.
 
 ### 2. Track Detection
 
@@ -83,15 +97,57 @@ The orchestrator will:
 
 Behavior depends on `conductor/config.json` → `"mode"`:
 
-- **`"agentic"` (default)** — Fully autonomous. Never stops to ask the user. All decisions resolved by agents, leads, and board.
-- **`"human-in-the-loop"`** — Pauses at decision points (ambiguity, blockers, fix limits, high-impact decisions) to ask the user.
+### Mode: `"agentic"` (default)
+Fully autonomous — NEVER stops to ask the user:
+- **Goal is ambiguous** → Pick the most likely interpretation based on codebase context
+- **Multiple interpretations** → Spawn a Plan subagent to analyse and choose the best one
+- **Scope conflicts** → Merge into relevant existing track or create non-overlapping track
+- **Board rejects the plan** → Re-plan incorporating board feedback automatically
+- **Fix cycle exceeds limit** → Try alternative approaches, then mark track as needs-review
+- **Blockers** → Log in metadata, skip blocked tasks, continue with unblocked work
 
-See `conductor/config.json` for current mode. Edit to switch.
+### Mode: `"human-in-the-loop"`
+Pauses at key decision points to ask the user:
+- **Goal is ambiguous** → Present interpretations, ask user to pick
+- **Multiple tracks match** → Present options, ask user which to resume
+- **Scope conflicts** → Ask user how to proceed
+- **Board rejects the plan** → Present board feedback, ask user for direction
+- **Fix cycle exceeds 3** → Present recurring issues, ask user what to do
+- **Blockers** → Report blocker, ask user for resolution
+
+**To switch modes**: Edit `conductor/config.json` → `"mode": "agentic"` or `"human-in-the-loop"`
 
 ## Resume Existing Work
 
 ```
-/go                    # Continues the active track
-/go continue           # Same as above
+/orchestrator-supaconductor:go                    # Continues the active track
+/orchestrator-supaconductor:go continue           # Same as above
 ```
+
+## What Happens End-to-End
+
+```
+User: /orchestrator-supaconductor:go Add a hello world API
+
+1. Goal Analysis → type: feature, complexity: small
+2. Track Detection → no existing match
+3. Create Track → conductor/tracks/add-hello-world-api_20260216/
+   - spec.md generated
+   - plan.md generated with DAG
+   - metadata.json created
+4. Evaluate-Loop begins:
+   PLAN → EVALUATE PLAN → EXECUTE → EVALUATE EXECUTION
+                                          │
+                                     PASS → COMPLETE
+                                     FAIL → FIX → re-EVALUATE (loop)
+5. Track marked complete
+6. Report delivered to user
+```
+
+## Related
+
+- `/orchestrator-supaconductor:implement` — Run evaluate-loop on existing track
+- `/orchestrator-supaconductor:status` — Check current track progress
+- `/orchestrator-supaconductor:new-track` — Create track manually (more control)
+- `conductor/workflow.md` — Full evaluate-loop documentation
 

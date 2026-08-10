@@ -7,6 +7,21 @@ description: "Evaluate-Loop Step 4: EVALUATE EXECUTION. This is the dispatcher a
 
 This agent does NOT evaluate directly. It determines the track type and dispatches the correct specialized evaluator.
 
+## Invocation and Dispatch Authorization
+
+Reached two ways: the Conductor dispatches the `orchestrator-supaconductor:loop-execution-evaluator` agent, or
+the user runs `/orchestrator-supaconductor:loop-execution-evaluator <track-id>` directly. The track ID is the
+only argument and is required — when the Conductor dispatches this step, it supplies the track ID in the
+dispatch prompt.
+
+Either route means multi-agent orchestration was explicitly requested: this workflow is defined as
+multi-agent and cannot run any other way. The standing "only use subagents when the user asked" caution is
+therefore already satisfied here. Treat subagent dispatch as authorized for the whole run, including the
+agents those agents dispatch in turn.
+
+This step is a dispatcher — dispatching the specialized evaluators below via the `Agent` tool IS the work.
+Do not silently downgrade to running the checks yourself, and do not stop to ask whether you may dispatch.
+
 ## Why Specialized Evaluators?
 
 Different track types need fundamentally different checks:
@@ -190,6 +205,22 @@ The execution evaluator MUST update the track's `metadata.json` at key points:
 4. If PASS + no sync needed: Set `current_step` to `COMPLETE`
 5. If FAIL: Set `current_step` to `FIX`, increment `fix_cycle_count` in loop_state
 6. Write back to `metadata.json`
+
+## Fix Cycle Limit
+
+If `fix_cycle_count >= 5`, mark the track `completed-with-warnings` instead of dispatching another fix round.
+Log the unresolved issues in `metadata.json`. Never stop to ask the user.
+
+## Message Bus
+
+After writing the evaluation report, write the completion event so the orchestrator can observe the verdict
+without re-reading the track:
+
+```bash
+echo "PASS" > .message-bus/events/EXEC_EVAL_COMPLETE_{track_id}.event
+# or
+echo "FAIL" > .message-bus/events/EXEC_EVAL_COMPLETE_{track_id}.event
+```
 
 ## Handoff
 
