@@ -1,5 +1,5 @@
 ---
-name: cto-advisor
+name: cto-plan-review
 description: "Run CTO-level technical review of the current execution plan - architecture, tech debt, engineering excellence"
 model: inherit
 arguments:
@@ -9,7 +9,7 @@ arguments:
 user_invocable: true
 ---
 
-# /orchestrator-supaconductor:cto-advisor
+# /orchestrator-supaconductor:cto-plan-review
 
 ## Dispatch authorization
 
@@ -39,10 +39,10 @@ Run this command to get technical leadership guidance on:
 
 ```bash
 # Review current track's plan
-/orchestrator-supaconductor:cto-advisor
+/orchestrator-supaconductor:cto-plan-review
 
 # Or manually specify track
-/orchestrator-supaconductor:cto-advisor TRACK-001-core-feature
+/orchestrator-supaconductor:cto-plan-review TRACK-001-core-feature
 ```
 
 ## What It Does
@@ -203,7 +203,7 @@ This command is automatically invoked by the conductor during plan evaluation fo
 /orchestrator-supaconductor:implement
   → detects technical track (keywords: architecture, API, database, etc.)
   → dispatches loop-plan-evaluator
-    → invokes /orchestrator-supaconductor:cto-advisor automatically
+    → invokes /orchestrator-supaconductor:cto-plan-review automatically
   → aggregates standard checks + CTO review
   → PASS/FAIL verdict
 ```
@@ -233,13 +233,13 @@ The conductor automatically includes CTO review when the track's `spec.md` or `p
 ### Manual (When Needed)
 ```bash
 # Get CTO review anytime
-/orchestrator-supaconductor:cto-advisor
+/orchestrator-supaconductor:cto-plan-review
 
 # Review specific track
-/orchestrator-supaconductor:cto-advisor TRACK-002-integration
+/orchestrator-supaconductor:cto-plan-review TRACK-002-integration
 
 # Get architecture guidance before planning
-/orchestrator-supaconductor:cto-advisor
+/orchestrator-supaconductor:cto-plan-review
 ```
 
 ## CTO Advisor Frameworks Used
@@ -330,7 +330,7 @@ The command leverages these frameworks from the `cto-advisor` skill:
 
 ## Related
 
-- `.claude/skills/orchestrator-supaconductor:cto-plan-reviewer/SKILL.md` — Full CTO review agent documentation
-- `.claude/skills/orchestrator-supaconductor:cto-advisor/SKILL.md` — Core CTO advisor frameworks and tools
+- `${CLAUDE_PLUGIN_ROOT}/skills/cto-plan-reviewer/SKILL.md` — Full CTO review agent documentation
+- `${CLAUDE_PLUGIN_ROOT}/skills/cto-advisor/SKILL.md` — Core CTO advisor frameworks and tools
 - `/orchestrator-supaconductor:implement` — Automated loop that includes CTO review
 - `conductor/workflow.md` — Evaluate-Loop process

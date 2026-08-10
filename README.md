@@ -374,7 +374,7 @@ Use `board-meeting` for full deliberation (detailed, takes longer) or `board-rev
 | Command | What It Does |
 |---------|-------------|
 | `/orchestrator-supaconductor:phase-review` | Run a quality gate on completed work |
-| `/orchestrator-supaconductor:cto-advisor` | Get a CTO-level architecture review |
+| `/orchestrator-supaconductor:cto-plan-review` | Get a CTO-level architecture review of the current plan |
 | `/orchestrator-supaconductor:board-meeting <topic>` | Full board deliberation with voting |
 | `/orchestrator-supaconductor:board-review <topic>` | Quick board assessment |
 | `/orchestrator-supaconductor:ui-audit` | Accessibility and UI/UX review |
@@ -525,7 +525,7 @@ You can also use individual commands without the full loop:
 
 ```
 /orchestrator-supaconductor:board-review Should we use Redis or PostgreSQL for sessions?
-/orchestrator-supaconductor:cto-advisor
+/orchestrator-supaconductor:cto-plan-review
 /orchestrator-supaconductor:writing-plans
 ```
 

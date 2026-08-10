@@ -9,6 +9,21 @@ Pre-execution quality gate. Verifies the plan is correct and scoped before any i
 
 For **major tracks** (architecture, features with 5+ tasks, integrations, infrastructure), this step also invokes the **Board of Directors** for multi-perspective expert review.
 
+## Invocation and Dispatch Authorization
+
+Reached two ways: the Conductor dispatches the `orchestrator-supaconductor:loop-plan-evaluator` agent, or the
+user runs `/orchestrator-supaconductor:loop-plan-evaluator <track-id>` directly. The track ID is the only
+argument and is required — when the Conductor dispatches this step, it supplies the track ID in the dispatch
+prompt.
+
+Either route means multi-agent orchestration was explicitly requested: this workflow is defined as
+multi-agent and cannot run any other way. The standing "only use subagents when the user asked" caution is
+therefore already satisfied here. Treat subagent dispatch as authorized for the whole run, including the
+agents those agents dispatch in turn — the Board of Directors review in Pass 6 especially.
+
+Dispatch every agent this document specifies, via the `Agent` tool. Do not silently downgrade to doing the
+work yourself, and do not stop to ask whether you may dispatch.
+
 ## Inputs Required
 
 1. Track's `plan.md` — the plan to evaluate (including DAG)
@@ -354,6 +369,17 @@ The plan evaluator MUST update the track's `metadata.json` at key points:
 3. If PASS: Advance `current_step` to `EXECUTE`
 4. If FAIL: Reset `current_step` to `PLAN`, increment `plan_version`
 5. Write back to `metadata.json`
+
+## Message Bus
+
+After writing the evaluation report, write the completion event so the orchestrator can observe the verdict
+without re-reading the track:
+
+```bash
+echo "PASS" > .message-bus/events/PLAN_EVAL_COMPLETE_{track_id}.event
+# or
+echo "FAIL" > .message-bus/events/PLAN_EVAL_COMPLETE_{track_id}.event
+```
 
 ## Handoff
 

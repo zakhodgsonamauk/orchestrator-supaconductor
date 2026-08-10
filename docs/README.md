@@ -68,7 +68,7 @@ Examples:
 | `/phase-review` | Run post-execution quality gate |
 | `/board-meeting [proposal]` | Full 4-phase board deliberation |
 | `/board-review [proposal]` | Quick board assessment |
-| `/cto-advisor` | CTO-level technical review |
+| `/cto-plan-review` | CTO-level technical review of the current plan |
 | `/ceo`, `/cmo`, `/cto`, `/ux-designer` | Executive advisor consultations |
 
 ### Superpowers Commands (Bundled)
