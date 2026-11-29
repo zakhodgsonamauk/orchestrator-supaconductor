@@ -65,6 +65,29 @@
         "claude-code-plugin"
       ],
       "category": "creative"
+    },
+    {
+      "name": "visible-agents",
+      "source": {
+        "source": "github",
+        "repo": "zakhodgsonamauk/visible-agents"
+      },
+      "description": "Every Claude Code helper (subagent) opens as a visible, messageable Claude Code session in its own Windows Terminal tab instead of running hidden.",
+      "version": "0.1.0",
+      "author": {
+        "name": "zakhodgsonamauk",
+        "url": "https://github.com/zakhodgsonamauk"
+      },
+      "homepage": "https://github.com/zakhodgsonamauk/visible-agents",
+      "repository": "https://github.com/zakhodgsonamauk/visible-agents",
+      "license": "MIT (with attribution requirement)",
+      "keywords": [
+        "subagents",
+        "visibility",
+        "windows-terminal",
+        "multi-session"
+      ],
+      "category": "productivity"
     }
   ]
 }
